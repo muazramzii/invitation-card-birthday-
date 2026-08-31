@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<title>A Special Day For You — Insyirah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italiana&family=Inter:wght@200;300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pearl: #fdfcfa;
+    --ivory: #f6f3ee;
+    --silver-light: #e8e4dc;
+    --silver: #c9c2b6;
+    --silver-deep: #8a8378;
+    --charcoal: #2b2925;
+    --shimmer: linear-gradient(135deg, #e8e4dc 0%, #fdfcfa 25%, #c9c2b6 50%, #fdfcfa 75%, #e8e4dc 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: #1a1815;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--charcoal);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: radial-gradient(ellipse at top, #2a2520 0%, #1a1815 50%, #0f0d0a 100%);
+  }
+
+  /* ═══════════════ INTRO / ENVELOPE ANIMATION ═══════════════ */
+
+  #intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #2a2520 0%, #1a1815 60%, #0a0908 100%);
+    transition: opacity 1.2s ease-out;
+  }
+
+  #intro.fade-out { opacity: 0; pointer-events: none; }
+
+  .intro-sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--silver-light);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(232, 228, 220, 0.8);
+    animation: floatSparkle 6s ease-in-out infinite;
+    opacity: 0;
+  }
+
+  @keyframes floatSparkle {
+    0%, 100% { opacity: 0; transform: translateY(0) scale(0.5); }
+    50% { opacity: 1; transform: translateY(-30px) scale(1); }
+  }
+
+  .envelope-stage {
+    position: relative;
+    width: 340px;
+    height: 240px;
+    perspective: 1200px;
+  }
+
+  .envelope-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1f1d1a, #2b2925 50%, #1a1815);
+    border-radius: 4px;
+    box-shadow: 
+      0 30px 60px rgba(0, 0, 0, 0.7),
+      inset 0 0 40px rgba(0, 0, 0, 0.5),
+      0 0 0 1px rgba(232, 228, 220, 0.1);
+  }
+
+  .envelope-card {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 26px;
+    bottom: 26px;
+    background: linear-gradient(135deg, var(--pearl), var(--silver-light));
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px rgba(232, 228, 220, 0.3);
+    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.8s;
+    z-index: 1;
+  }
+
+  .envelope-card .card-monogram {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 50px;
+    color: var(--silver-deep);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .envelope-card .card-line {
+    width: 50px;
+    height: 1px;
+    background: var(--silver);
+    margin: 6px 0;
+  }
+
+  .envelope-card .card-label {
+    font-family: 'Italiana', serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--silver-deep);
+    text-transform: uppercase;
+  }
+
+  .envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #2b2925, #1f1d1a);
+    border-radius: 4px;
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform 1.4s cubic-bezier(0.7, 0, 0.3, 1);
+    z-index: 3;
+    clip-path: polygon(0 0, 100% 0, 100% 5%, 50% 75%, 0 5%);
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .wax-seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 70px;
+    height: 70px;
+    transform: translate(-50%, -50%) scale(1);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f0ebe2, #c9c2b6 40%, #8a8378 80%);
+    box-shadow: 
+      0 6px 20px rgba(0, 0, 0, 0.6),
+      inset 0 -3px 8px rgba(0, 0, 0, 0.3),
+      inset 0 3px 6px rgba(255, 255, 255, 0.4),
+      0 0 30px rgba(232, 228, 220, 0.4);
+    transition: transform 0.8s cubic-bezier(0.7, -0.2, 0.4, 1.4), opacity 0.6s ease 0.4s;
+  }
+
+  .wax-seal::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 1px dashed rgba(43, 41, 37, 0.3);
+  }
+
+  .wax-seal-heart {
+    color: #2b2925;
+    font-size: 26px;
+    font-family: 'Pinyon Script', cursive;
+    line-height: 1;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.4);
+  }
+
+  .open-button {
+    position: absolute;
+    bottom: -90px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    border: 1px solid rgba(232, 228, 220, 0.4);
+    color: var(--silver-light);
+    font-family: 'Italiana', serif;
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(4px);
+    white-space: nowrap;
+  }
+
+  .open-button:hover {
+    background: rgba(232, 228, 220, 0.08);
+    border-color: var(--silver-light);
+    letter-spacing: 0.55em;
+  }
+
+  .open-hint {
+    position: absolute;
+    bottom: -140px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Pinyon Script', cursive;
+    font-size: 22px;
+    color: var(--silver);
+    opacity: 0.6;
+    white-space: nowrap;
+  }
+
+  .intro-title {
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: 100%;
+  }
+
+  .intro-title .pre {
+    font-family: 'Inter', sans-serif;
+    font-weight: 200;
+    font-size: 10px;
+    letter-spacing: 0.6em;
+    text-transform: uppercase;
+    color: var(--silver);
+    opacity: 0.6;
+    margin-bottom: 8px;
+  }
+
+  .intro-title .name {
+    font-family: 'Italiana', serif;
+    font-size: 22px;
+    letter-spacing: 0.2em;
+    background: var(--shimmer);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmerText 5s ease-in-out infinite;
+  }
+
+  @keyframes shimmerText {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .envelope-stage.opening .wax-seal {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 0;
+  }
+
+  .envelope-stage.opening .envelope-flap {
+    transform: rotateX(-180deg);
+  }
+
+  .envelope-stage.opening .envelope-card {
+    transform: translateY(-360px) scale(1.05);
+  }
+
+  .envelope-stage.opening .open-button,
+  .envelope-stage.opening .open-hint,
+  .envelope-stage.opening .intro-title {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  /* ═══════════════ MAIN CONTENT ═══════════════ */
+
+  #main-content {
+    opacity: 0;
+    transition: opacity 1.5s ease-in;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 80px;
+  }
+
+  #main-content.visible { opacity: 1; }
+
+  /* ═══════════════ MUSIC PLAYER ═══════════════ */
+
+  #music-player {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 100;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(43, 41, 37, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(232, 228, 220, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #music-player.visible { opacity: 1; pointer-events: auto; }
+
+  #music-player:hover { transform: scale(1.05); border-color: var(--silver-light); }
+
+  #music-player .music-icon { color: var(--silver-light); width: 20px; height: 20px; }
+
+  #music-player.playing::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid rgba(232, 228, 220, 0.4);
+    animation: pulse 2s ease-out infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+
+  #music-player.playing .music-icon { animation: spin 4s linear infinite; }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* ═══════════════ HEADER + CAROUSEL ═══════════════ */
+
+  .header { text-align: center; margin-bottom: 50px; color: var(--silver-light); }
+
+  .header h1 {
+    font-family: 'Italiana', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: 0.15em;
+    font-weight: 400;
+    margin-bottom: 12px;
+    background: var(--shimmer);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmerText 6s ease-in-out infinite;
+  }
+
+  .header p {
+    font-family: 'Inter', sans-serif;
+    font-weight: 200;
+    letter-spacing: 0.4em;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--silver);
+    opacity: 0.7;
+  }
+
+  .carousel { display: flex; flex-direction: column; gap: 40px; width: 100%; max-width: 460px; }
+
+  /* Mobile rules moved to end of stylesheet for proper specificity */
+
+  /* ═══════════════ DESKTOP CAROUSEL (preview style) ═══════════════ */
+  @media (min-width: 769px) {
+    .page-dots, .swipe-hint { display: none !important; }
+  }
+
+  .page {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 30px 80px rgba(0, 0, 0, 0.5),
+      0 0 0 1px rgba(232, 228, 220, 0.08),
+      inset 0 0 60px rgba(255, 255, 255, 0.02);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .page:hover { transform: translateY(-6px); }
+
+  .page-number {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    font-family: 'Italiana', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--silver-deep);
+    z-index: 5;
+    opacity: 0.6;
+  }
+
+  .page-light .page-number { color: var(--silver-deep); }
+  .page-dark .page-number { color: var(--pearl); opacity: 0.7; }
+
+  .page-light {
+    background: 
+      radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 1) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 80%, rgba(232, 228, 220, 0.6) 0%, transparent 60%),
+      linear-gradient(135deg, var(--pearl) 0%, var(--ivory) 100%);
+  }
+
+  .page-dark {
+    background:
+      radial-gradient(ellipse at 70% 90%, rgba(253, 252, 250, 0.25) 0%, transparent 55%),
+      radial-gradient(ellipse at 20% 15%, rgba(120, 110, 100, 0.4) 0%, transparent 50%),
+      linear-gradient(175deg, #3d3832 0%, #5a544c 30%, #8a8378 60%, var(--silver) 85%, var(--silver-light) 100%);
+  }
+
+  .page-dark.page-schedule { padding: 44px 38px; }
+  .page-dark .schedule-header { margin-bottom: 18px; }
+  .page-dark .schedule-header .title {
+    font-size: 32px;
+    color: var(--pearl);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+  }
+  .page-dark .schedule-header .label {
+    color: var(--pearl);
+    opacity: 0.85;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  }
+  .page-dark .schedule-list { gap: 0; }
+  .page-dark .schedule-item {
+    padding: 9px 0;
+    border-bottom-color: rgba(253, 252, 250, 0.3);
+  }
+  .page-dark .schedule-activity {
+    font-size: 14px;
+    color: var(--pearl);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  }
+  .page-dark .schedule-time {
+    font-size: 9px;
+    margin-bottom: 2px;
+    color: var(--pearl);
+    opacity: 0.95;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  }
+  .page-dark .schedule-icon {
+    width: 19px;
+    height: 19px;
+    color: var(--pearl);
+    opacity: 1;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4));
+  }
+
+  /* ═══════════════ DECORATIVE ELEMENTS ═══════════════ */
+
+  .sparkle {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    animation: twinkle 4s ease-in-out infinite;
+  }
+
+  .sparkle svg { display: block; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1) rotate(180deg); }
+  }
+
+  .glow-orb { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(40px); }
+
+  .ornament-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .ornament-line::before, .ornament-line::after {
+    content: '';
+    height: 1px;
+    width: 40px;
+    background: linear-gradient(90deg, transparent, var(--silver), transparent);
+  }
+
+  .ornament-diamond {
+    width: 6px;
+    height: 6px;
+    background: var(--silver-deep);
+    transform: rotate(45deg);
+    opacity: 0.6;
+  }
+
+  /* ═══════════════ PAGE 1 — COVER ═══════════════ */
+
+  .page-1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 40px;
+  }
+
+  .page-1 .photo-frame {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin-bottom: 28px;
+    background: 
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(232,228,220,0.6)),
+      var(--silver-light);
+    border: 1px solid rgba(201, 194, 182, 0.5);
+    box-shadow: 
+      0 0 40px rgba(232, 228, 220, 0.6),
+      inset 0 0 20px rgba(255,255,255,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .page-1 .photo-frame::after {
+    content: '♥';
+    color: var(--silver-deep);
+    font-size: 24px;
+    opacity: 0.5;
+  }
+
+  .page-1 .pretitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 200;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--silver-deep);
+    margin-bottom: 18px;
+  }
+
+  .page-1 .main-title {
+    font-family: 'Italiana', serif;
+    font-size: clamp(28px, 7vw, 42px);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 1.15;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+
+  .page-1 .main-title em {
+    font-family: 'Pinyon Script', cursive;
+    font-style: normal;
+    font-size: 1.4em;
+    color: var(--silver-deep);
+    letter-spacing: 0;
+    display: block;
+    margin: 4px 0;
+    line-height: 1;
+  }
+
+  .page-1 .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    color: var(--charcoal);
+    margin: 22px 0 6px;
+    line-height: 1.5;
+    max-width: 280px;
+  }
+
+  .page-1 .date {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--silver-deep);
+    text-transform: uppercase;
+  }
+
+  .page-1 .subtext {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 13px;
+    color: var(--silver-deep);
+    margin-top: 22px;
+    max-width: 260px;
+    line-height: 1.6;
+  }
+
+  .page-1 .quote {
+    position: absolute;
+    bottom: 32px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: 'Pinyon Script', cursive;
+    font-size: 18px;
+    color: var(--silver-deep);
+    opacity: 0.7;
+  }
+
+  /* ═══════════════ PAGE 2 ═══════════════ */
+
+  .page-2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 44px;
+  }
+
+  .page-2 .greeting {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 38px;
+    color: var(--silver-deep);
+    margin-bottom: 24px;
+    line-height: 1;
+  }
+
+  .page-2 .message {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--charcoal);
+    letter-spacing: 0.02em;
+    max-width: 320px;
+  }
+
+  .page-2 .message .accent { font-style: italic; color: var(--silver-deep); }
+  .page-2 .message p { margin-bottom: 14px; }
+
+  .page-2 .closing {
+    font-family: 'Italiana', serif;
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--silver-deep);
+    margin-top: 24px;
+  }
+
+  /* ═══════════════ YES / NO ANSWER BUTTONS ═══════════════ */
+
+  .answer-buttons {
+    display: flex;
+    gap: 14px;
+    margin-top: 28px;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .answer-buttons.hidden {
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    display: none;
+  }
+
+  .answer-btn {
+    font-family: 'Italiana', serif;
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .answer-btn-yes {
+    color: var(--pearl);
+    background: linear-gradient(135deg, #2b2925, #1a1815);
+    border: 1px solid rgba(232, 228, 220, 0.3);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .answer-btn-yes:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    letter-spacing: 0.45em;
+  }
+
+  .answer-btn-no {
+    color: var(--silver-deep);
+    border: 1px solid var(--silver);
+    background: rgba(253, 252, 250, 0.5);
+  }
+
+  .answer-btn-no:hover {
+    transform: translateY(-2px);
+    border-color: var(--silver-deep);
+  }
+
+  /* The "playful no" button slowly drifts away */
+  .answer-btn-no.runaway {
+    transition: transform 0.5s cubic-bezier(0.7, -0.2, 0.4, 1.4);
+  }
+
+  /* ═══════════════ YES REACTION (heart burst + message) ═══════════════ */
+
+  .yes-reaction {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  .yes-reaction.shown {
+    display: flex;
+    animation: yesAppear 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes yesAppear {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .yes-reaction .big-heart {
+    font-size: 60px;
+    line-height: 1;
+    color: var(--silver-deep);
+    margin-bottom: 12px;
+    animation: heartBeat 1.5s ease-in-out infinite;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.15); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.1); }
+  }
+
+  .yes-reaction .yes-text {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 32px;
+    color: var(--charcoal);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .yes-reaction .yes-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 14px;
+    color: var(--silver-deep);
+    line-height: 1.5;
+    max-width: 280px;
+  }
+
+  /* Floating hearts that burst out when she clicks Yes */
+  .floating-heart {
+    position: absolute;
+    font-size: 22px;
+    color: var(--silver-deep);
+    pointer-events: none;
+    opacity: 0;
+    animation: floatUp 2.5s ease-out forwards;
+    z-index: 10;
+  }
+
+  @keyframes floatUp {
+    0% {
+      opacity: 0;
+      transform: translateY(0) scale(0.5) rotate(0deg);
+    }
+    20% {
+      opacity: 1;
+      transform: translateY(-30px) scale(1) rotate(10deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-200px) scale(0.6) rotate(-15deg);
+    }
+  }
+
+  /* ═══════════════ SCHEDULE PAGES ═══════════════ */
+
+  .page-schedule {
+    padding: 60px 44px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .schedule-header { text-align: center; margin-bottom: 32px; }
+
+  .schedule-header .label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 200;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--silver-deep);
+    margin-bottom: 12px;
+  }
+
+  .schedule-header .title {
+    font-family: 'Italiana', serif;
+    font-size: 38px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--charcoal);
+    line-height: 1;
+  }
+
+  .schedule-list { display: flex; flex-direction: column; gap: 0; flex: 1; justify-content: center; }
+
+  .schedule-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(201, 194, 182, 0.25);
+  }
+
+  .schedule-item:last-child { border-bottom: none; }
+
+  .schedule-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--silver-deep);
+    margin-top: 2px;
+  }
+
+  .schedule-icon svg { width: 100%; height: 100%; }
+  .schedule-content { flex: 1; }
+
+  .schedule-time {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 9.5px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--silver-deep);
+    margin-bottom: 3px;
+  }
+
+  .schedule-activity {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 15px;
+    color: var(--charcoal);
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+  }
+
+  .schedule-activity em { font-style: italic; font-weight: 300; }
+
+  /* ═══════════════ PAGE 6 — CLOSING + 4-PHOTO GALLERY ═══════════════ */
+
+  .page-6 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    padding: 40px 32px 36px;
+  }
+
+  .page-6 .closing-mark {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 42px;
+    color: var(--silver-deep);
+    line-height: 0.8;
+    margin-bottom: 14px;
+    opacity: 0.7;
+  }
+
+  .page-6 .closing-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--charcoal);
+    letter-spacing: 0.02em;
+    max-width: 300px;
+    margin-bottom: 18px;
+  }
+
+  .page-6 .closing-text .emphasis {
+    font-style: italic;
+    color: var(--silver-deep);
+    font-size: 15px;
+  }
+
+  .page-6 .closing-text p { margin-bottom: 6px; }
+
+  /* PHOTO GALLERY — 2x2 grid, medium size */
+  .photo-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 1 / 1;
+    margin: 6px 0 14px;
+  }
+
+  .photo-cell {
+    border-radius: 3px;
+    background: linear-gradient(135deg, var(--silver-light), var(--silver));
+    background-size: cover;
+    background-position: center;
+    box-shadow: 
+      0 4px 16px rgba(0, 0, 0, 0.15),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .photo-cell:hover { transform: scale(1.04); }
+
+  .photo-cell::after {
+    content: '♥';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(138, 131, 120, 0.4);
+    font-size: 22px;
+    font-family: 'Pinyon Script', cursive;
+  }
+
+  .photo-cell.has-photo::after { display: none; }
+
+  .page-6 .signature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .page-6 .signature .with-love {
+    font-family: 'Inter', sans-serif;
+    font-weight: 200;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--silver-deep);
+  }
+
+  .page-6 .signature .name {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 26px;
+    color: var(--charcoal);
+    line-height: 1;
+  }
+
+  /* ═══════════════ PAGE 3 — THEME CHOICE ═══════════════ */
+
+  .page-theme {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 36px;
+  }
+
+  .page-theme .theme-pretitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 200;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--silver-deep);
+    margin-bottom: 16px;
+  }
+
+  .page-theme .theme-title {
+    font-family: 'Italiana', serif;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+  }
+
+  .page-theme .theme-title em {
+    font-family: 'Pinyon Script', cursive;
+    font-style: normal;
+    color: var(--silver-deep);
+    font-size: 1.3em;
+  }
+
+  .page-theme .theme-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 13px;
+    color: var(--silver-deep);
+    line-height: 1.6;
+    max-width: 280px;
+    margin-bottom: 28px;
+  }
+
+  .theme-options {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    max-width: 320px;
+    margin: 8px 0 20px;
+  }
+
+  .theme-card {
+    flex: 1;
+    aspect-ratio: 3 / 4;
+    border-radius: 4px;
+    border: 1px solid rgba(201, 194, 182, 0.5);
+    background: var(--pearl);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 14px 10px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  }
+
+  .theme-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+    border-color: var(--silver-deep);
+  }
+
+  .theme-card.selected {
+    border-color: var(--charcoal);
+    border-width: 2px;
+    transform: translateY(-4px);
+    box-shadow: 
+      0 12px 28px rgba(0, 0, 0, 0.18),
+      0 0 0 4px rgba(232, 228, 220, 0.5);
+  }
+
+  .theme-swatch {
+    flex: 1;
+    width: 100%;
+    border-radius: 2px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .swatch-white {
+    background: 
+      radial-gradient(circle at 30% 30%, #ffffff, #f6f3ee 60%, #e8e4dc);
+    box-shadow: inset 0 0 0 1px rgba(201, 194, 182, 0.3);
+  }
+
+  .swatch-grey {
+    background: 
+      radial-gradient(circle at 30% 30%, #c9c2b6, #8a8378 60%, #5a544c);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  }
+
+  .swatch-shimmer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 30%, rgba(255, 255, 255, 0.4) 50%, transparent 70%);
+    background-size: 200% 200%;
+    animation: shimmerSwatch 4s ease-in-out infinite;
+  }
+
+  @keyframes shimmerSwatch {
+    0%, 100% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+  }
+
+  .theme-name {
+    font-family: 'Italiana', serif;
+    font-size: 16px;
+    letter-spacing: 0.2em;
+    color: var(--charcoal);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .theme-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 11px;
+    color: var(--silver-deep);
+  }
+
+  .theme-checkmark {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--charcoal);
+    color: var(--pearl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.3s cubic-bezier(0.7, -0.2, 0.4, 1.4);
+  }
+
+  .theme-card.selected .theme-checkmark {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .theme-confirm {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 20px;
+    color: var(--silver-deep);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    height: 28px;
+    margin-top: 4px;
+  }
+
+  .theme-confirm.shown { opacity: 1; }
+
+  /* ═══════════════ BRING PAGE — What To Bring ═══════════════ */
+
+  .page-bring {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 36px;
+  }
+
+  .bring-pretitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 200;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--silver-deep);
+    margin-bottom: 14px;
+  }
+
+  .bring-title {
+    font-family: 'Italiana', serif;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+
+  .bring-title em {
+    font-family: 'Pinyon Script', cursive;
+    font-style: normal;
+    color: var(--silver-deep);
+    font-size: 1.3em;
+  }
+
+  .bring-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 13px;
+    color: var(--silver-deep);
+    line-height: 1.6;
+    max-width: 280px;
+    margin-bottom: 22px;
+  }
+
+  .bring-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 290px;
+    margin-bottom: 14px;
+  }
+
+  .bring-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    background: rgba(253, 252, 250, 0.6);
+    border: 1px solid rgba(201, 194, 182, 0.4);
+    border-radius: 4px;
+    text-align: left;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+
+  .bring-item:hover {
+    transform: translateX(4px);
+    border-color: var(--silver-deep);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  .bring-item.special {
+    background: linear-gradient(135deg, rgba(253, 252, 250, 0.9), rgba(232, 228, 220, 0.5));
+    border: 1px solid var(--silver-deep);
+    box-shadow: 0 4px 14px rgba(138, 131, 120, 0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bring-item.special::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%);
+    background-size: 200% 200%;
+    animation: shimmerSwatch 3.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .bring-icon {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    color: var(--silver-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bring-item.special .bring-icon {
+    color: var(--charcoal);
+  }
+
+  .bring-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .bring-content {
+    flex: 1;
+    z-index: 1;
+  }
+
+  .bring-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 15px;
+    color: var(--charcoal);
+    line-height: 1.3;
+  }
+
+  .bring-item.special .bring-name {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 22px;
+    color: var(--charcoal);
+    line-height: 1;
+  }
+
+  .bring-note {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 11px;
+    color: var(--silver-deep);
+    margin-top: 1px;
+  }
+
+  .bring-item.special .bring-note {
+    font-style: normal;
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--silver-deep);
+    margin-top: 4px;
+  }
+
+  .bring-footer {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 18px;
+    color: var(--silver-deep);
+    opacity: 0.8;
+    margin-top: 4px;
+  }
+
+  /* ═══════════════ NOTES ═══════════════ */
+
+  .notes {
+    margin-top: 80px;
+    max-width: 720px;
+    width: 100%;
+    color: var(--silver-light);
+    padding: 50px 40px;
+    background: rgba(253, 252, 250, 0.03);
+    border: 1px solid rgba(232, 228, 220, 0.08);
+    border-radius: 4px;
+    backdrop-filter: blur(10px);
+  }
+
+  .notes h2 {
+    font-family: 'Italiana', serif;
+    font-size: 22px;
+    letter-spacing: 0.2em;
+    margin-bottom: 28px;
+    text-align: center;
+    color: var(--pearl);
+  }
+
+  .notes h3 {
+    font-family: 'Italiana', serif;
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--silver);
+    margin: 24px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(232, 228, 220, 0.15);
+  }
+
+  .notes p, .notes li {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--silver-light);
+    opacity: 0.85;
+  }
+
+  .notes ul { list-style: none; padding-left: 0; }
+
+  .notes li {
+    padding: 6px 0 6px 20px;
+    position: relative;
+  }
+
+  .notes li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--silver);
+    font-size: 8px;
+    top: 14px;
+  }
+
+  .notes strong { color: var(--pearl); font-weight: 400; }
+
+  .notes code {
+    font-family: 'Inter', monospace;
+    background: rgba(232, 228, 220, 0.1);
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-size: 13px;
+    color: var(--pearl);
+  }
+  /* ═══════════════ MOBILE — FULL SCREEN SWIPEABLE CAROUSEL ═══════════════ */
+  /* Placed at end so these rules override desktop defaults on mobile devices */
+  @media (max-width: 768px) {
+    body {
+      padding: 0;
+      background: #0a0908;
+    }
+
+    #main-content {
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .header { display: none; }
+    .notes { display: none; }
+
+    .carousel {
+      gap: 0;
+      max-width: none;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      flex-direction: row;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .carousel::-webkit-scrollbar { display: none; }
+
+    .page {
+      flex: 0 0 100vw;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      aspect-ratio: auto;
+      border-radius: 0;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      box-shadow: none;
+    }
+
+    .page:hover { transform: none; }
+
+    /* Swipe hint on first page */
+    .swipe-hint {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      font-family: 'Inter', sans-serif;
+      font-weight: 200;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--silver-deep);
+      opacity: 0.7;
+      animation: swipeBounce 2.5s ease-in-out infinite;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .swipe-hint.hidden { display: none; }
+
+    @keyframes swipeBounce {
+      0%, 100% { transform: translateX(-50%) translateX(0); opacity: 0.7; }
+      50% { transform: translateX(-50%) translateX(-8px); opacity: 1; }
+    }
+
+    /* Page indicator dots at top */
+    .page-dots {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      gap: 6px;
+      padding: 8px 14px;
+      background: rgba(43, 41, 37, 0.4);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+    }
+
+    .page-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(232, 228, 220, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .page-dot.active {
+      background: var(--silver-light);
+      width: 18px;
+      border-radius: 3px;
+    }
+
+    /* Music player — smaller, top right */
+    #music-player {
+      bottom: auto;
+      top: 20px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+    }
+
+    #music-player .music-icon { width: 16px; height: 16px; }
+
+    /* Hide page numbers (replaced by dots) */
+    .page-number { display: none; }
+
+    /* Page padding adjustments for full-screen mobile pages */
+    .page-1, .page-2, .page-6, .page-theme, .page-bring { padding: 100px 32px 90px; }
+    .page-schedule { padding: 100px 32px 80px; }
+
+    /* Schedule list flows from top after header — no centering, no big gaps */
+    .page-schedule { justify-content: flex-start; }
+    .page-schedule .schedule-header { margin-bottom: 24px; }
+    .page-schedule .schedule-list {
+      flex: 0 1 auto;
+      justify-content: flex-start;
+      gap: 0;
+    }
+
+    /* Page 1 quote sits above the swipe hint */
+    .page-1 .quote { bottom: 80px; font-size: 16px; }
+
+    /* Photo gallery: bigger and centered on mobile */
+    .photo-gallery {
+      max-width: 320px;
+      margin: 8px auto 18px;
+    }
+
+    /* Page 6 (closing) — center the content */
+    .page-6 { padding: 100px 32px 80px; justify-content: center; }
+    .page-6 .closing-text { font-size: 15px; }
+
+    /* Theme page centered */
+    .page-theme { justify-content: center; }
+    .theme-options { max-width: 340px; }
+
+    /* Schedule items — comfortable reading size on mobile */
+    .schedule-item { padding: 14px 0; }
+    .schedule-activity { font-size: 16px; }
+    .schedule-time { font-size: 10px; }
+
+    /* Dark evening page mobile overrides */
+    .page-dark.page-schedule { padding: 100px 32px 80px; }
+    .page-dark .schedule-header { margin-bottom: 24px; }
+    .page-dark .schedule-item { padding: 12px 0; }
+    .page-dark .schedule-activity { font-size: 15px; }
+    .page-dark .schedule-time { font-size: 9.5px; }
+
+    /* Yes/No buttons fit better on mobile */
+    .answer-buttons { gap: 12px; margin-top: 24px; }
+    .answer-btn { padding: 13px 26px; font-size: 11px; }
+    .yes-reaction .yes-text { font-size: 28px; }
+    .yes-reaction .big-heart { font-size: 50px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ INTRO ENVELOPE ═══════════════ -->
+
+<div id="intro">
+  <div class="envelope-stage" id="envelopeStage">
+    <div class="intro-title">
+      <div class="pre">A Letter For</div>
+      <div class="name">Insyirah Afifah Nurhumaira</div>
+    </div>
+    <div class="envelope-back"></div>
+    <div class="envelope-card">
+      <div class="card-monogram">I</div>
+      <div class="card-line"></div>
+      <div class="card-label">Open Me</div>
+    </div>
+    <div class="envelope-flap"></div>
+    <div class="wax-seal">
+      <span class="wax-seal-heart">♥</span>
+    </div>
+    <button class="open-button" id="openButton">Open The Letter</button>
+    <div class="open-hint">tap to begin ♡</div>
+  </div>
+</div>
+
+<!-- ═══════════════ MUSIC PLAYER ═══════════════ -->
+
+<div id="music-player" title="Play / Pause music">
+  <svg class="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 18V5l12-2v13"/>
+    <circle cx="6" cy="18" r="3"/>
+    <circle cx="18" cy="16" r="3"/>
+  </svg>
+</div>
+
+<!--
+  ═══════════════════════════════════════════
+  HOW TO ADD YOUR SONG:
+  1. Place your MP3 file in the SAME FOLDER as this HTML file
+  2. Rename the file to: song.mp3
+     (or change "song.mp3" below to match your filename)
+  ═══════════════════════════════════════════
+-->
+<audio id="bgMusic" loop preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+
+<div id="main-content">
+
+<!-- Page indicator dots (mobile only) -->
+<div class="page-dots" id="pageDots">
+  <div class="page-dot active"></div>
+  <div class="page-dot"></div>
+  <div class="page-dot"></div>
+  <div class="page-dot"></div>
+  <div class="page-dot"></div>
+  <div class="page-dot"></div>
+  <div class="page-dot"></div>
+  <div class="page-dot"></div>
+</div>
+
+<!-- Swipe hint (mobile only, fades after first swipe) -->
+<div class="swipe-hint" id="swipeHint">SWIPE TO CONTINUE  ›</div>
+
+<div class="header">
+  <h1>A Special Day For You</h1>
+  <p>An Eight Page Invitation</p>
+</div>
+
+<div class="carousel">
+
+  <!-- PAGE 1 — COVER -->
+  <div class="page page-light page-1">
+    <span class="page-number">I / VIII</span>
+    <div class="sparkle" style="top: 12%; left: 15%; animation-delay: 0s;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#c9c2b6"/></svg></div>
+    <div class="sparkle" style="top: 20%; right: 12%; animation-delay: 1s;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#c9c2b6"/></svg></div>
+    <div class="sparkle" style="bottom: 30%; left: 10%; animation-delay: 2s;"><svg width="8" height="8" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#8a8378"/></svg></div>
+    <div class="sparkle" style="top: 35%; right: 20%; animation-delay: 0.5s;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#c9c2b6"/></svg></div>
+    <div class="sparkle" style="bottom: 22%; right: 15%; animation-delay: 1.5s;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#8a8378"/></svg></div>
+    <div class="glow-orb" style="width: 200px; height: 200px; background: radial-gradient(circle, rgba(255,255,255,0.6), transparent 70%); top: -50px; left: -50px;"></div>
+    <div class="glow-orb" style="width: 160px; height: 160px; background: radial-gradient(circle, rgba(232,228,220,0.5), transparent 70%); bottom: -30px; right: -30px;"></div>
+    <div class="photo-frame"></div>
+    <div class="pretitle">A Celebration Of</div>
+    <h1 class="main-title">A Special Day<em>for</em>You</h1>
+    <div class="ornament-line"><div class="ornament-diamond"></div></div>
+    <p class="name">Happy Birthday<br><strong style="font-weight: 400; font-style: normal; letter-spacing: 0.08em;">Insyirah Afifah Nurhumaira<br>binti Sahlan</strong></p>
+    <div class="date">1st May · 2026</div>
+    <p class="subtext">A day planned with love, just for you.</p>
+    <p class="quote">"Every moment today is yours."</p>
+  </div>
+
+  <!-- PAGE 2 — INVITATION MESSAGE -->
+  <div class="page page-light page-2">
+    <span class="page-number">II / VIII</span>
+    <div class="sparkle" style="top: 10%; left: 50%; animation-delay: 0.3s;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#c9c2b6"/></svg></div>
+    <div class="sparkle" style="bottom: 12%; right: 15%; animation-delay: 1.8s;"><svg width="8" height="8" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#8a8378"/></svg></div>
+    <div class="sparkle" style="top: 50%; left: 8%; animation-delay: 2.5s;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#c9c2b6"/></svg></div>
+    <div class="glow-orb" style="width: 180px; height: 180px; background: radial-gradient(circle, rgba(255,255,255,0.5), transparent 70%); top: 20%; right: -40px;"></div>
+    <p class="greeting">Hi Shayang,</p>
+    <div class="message">
+      <p>I have something special<br>planned for you…</p>
+      <p class="accent">Not just a date, but a whole day<br>filled with moments, laughter,<br>and memories.</p>
+      <p>I want to celebrate <em>you</em> —<br>your smile, your happiness,<br>and everything that<br>makes you special to me.</p>
+    </div>
+    <div class="ornament-line" style="margin-top: 28px;"><div class="ornament-diamond"></div></div>
+    <p class="closing">So… will you spend this<br>beautiful day with me?</p>
+
+    <!-- Yes / No buttons -->
+    <div class="answer-buttons" id="answerButtons">
+      <button class="answer-btn answer-btn-yes" onclick="sayYes()">Yes ♡</button>
+      <button class="answer-btn answer-btn-no" id="answerNo" onmouseover="dodgeNo()" ontouchstart="dodgeNo()" onclick="dodgeNo()">No</button>
+    </div>
+
+    <!-- Sweet reaction when she taps Yes -->
+    <div class="yes-reaction" id="yesReaction">
+      <div class="big-heart">♥</div>
+      <p class="yes-text">You just made me<br>the happiest…</p>
+      <p class="yes-sub">I can't wait, my love.<br>Let me show you what's planned…</p>
+    </div>
+  </div>
+
+  <!-- PAGE 3 — THEME CHOICE -->
+  <div class="page page-light page-theme">
+    <span class="page-number">III / VIII</span>
+    <div class="sparkle" style="top: 10%; left: 14%; animation-delay: 0.6s;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#c9c2b6"/></svg></div>
+    <div class="sparkle" style="top: 18%; right: 16%; animation-delay: 1.3s;"><svg width="8" height="8" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#8a8378"/></svg></div>
+    <div class="sparkle" style="bottom: 14%; left: 18%; animation-delay: 2.1s;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#c9c2b6"/></svg></div>
+    <div class="glow-orb" style="width: 180px; height: 180px; background: radial-gradient(circle, rgba(255,255,255,0.5), transparent 70%); top: -40px; right: -30px;"></div>
+    <div class="glow-orb" style="width: 160px; height: 160px; background: radial-gradient(circle, rgba(232,228,220,0.5), transparent 70%); bottom: -30px; left: -30px;"></div>
+
+    <div class="theme-pretitle">Before We Begin</div>
+    <h2 class="theme-title">A Little <em>Question</em></h2>
+    <div class="ornament-line"><div class="ornament-diamond"></div></div>
+    <p class="theme-subtitle">What would you love to wear, my love?<br>Choose your aesthetic for the day…</p>
+
+    <div class="theme-options">
+      <div class="theme-card" data-theme="white" onclick="selectTheme(this, 'White')">
+        <div class="theme-swatch swatch-white"><div class="swatch-shimmer"></div></div>
+        <div class="theme-checkmark">✓</div>
+        <div class="theme-name">White</div>
+        <div class="theme-tag">soft &amp; ethereal</div>
+      </div>
+      <div class="theme-card" data-theme="grey" onclick="selectTheme(this, 'Grey')">
+        <div class="theme-swatch swatch-grey"><div class="swatch-shimmer"></div></div>
+        <div class="theme-checkmark">✓</div>
+        <div class="theme-name">Grey</div>
+        <div class="theme-tag">elegant &amp; moody</div>
+      </div>
+    </div>
+
+    <p class="theme-confirm" id="themeConfirm">— a perfect choice ♡</p>
+  </div>
+
+  <!-- PAGE 4 — WHAT TO BRING (NEW) -->
+  <div class="page page-light page-bring">
+    <span class="page-number">IV / VIII</span>
+    <div class="sparkle" style="top: 10%; left: 14%; animation-delay: 0.4s;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#c9c2b6"/></svg></div>
+    <div class="sparkle" style="top: 16%; right: 16%; animation-delay: 1.5s;"><svg width="8" height="8" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#8a8378"/></svg></div>
+    <div class="sparkle" style="bottom: 16%; left: 18%; animation-delay: 2.2s;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#c9c2b6"/></svg></div>
+    <div class="glow-orb" style="width: 180px; height: 180px; background: radial-gradient(circle, rgba(255,255,255,0.5), transparent 70%); top: -40px; left: -30px;"></div>
+    <div class="glow-orb" style="width: 160px; height: 160px; background: radial-gradient(circle, rgba(232,228,220,0.5), transparent 70%); bottom: -30px; right: -30px;"></div>
+
+    <div class="bring-pretitle">One More Thing</div>
+    <h2 class="bring-title">Don't Forget To <em>Bring</em></h2>
+    <div class="ornament-line"><div class="ornament-diamond"></div></div>
+    <p class="bring-subtitle">A few little things to make<br>our day perfect, my love…</p>
+
+    <div class="bring-list">
+
+      <div class="bring-item">
+        <div class="bring-icon">
+          <!-- Tripod icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="3" width="8" height="5" rx="1"/>
+            <circle cx="12" cy="5.5" r="1"/>
+            <path d="M12 8v4M12 12L6 21M12 12l6 9M12 12l0 9"/>
+          </svg>
+        </div>
+        <div class="bring-content">
+          <div class="bring-name">Tripod</div>
+          <div class="bring-note">for our perfect photos together</div>
+        </div>
+      </div>
+
+      <div class="bring-item">
+        <div class="bring-icon">
+          <!-- Hand fan icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21V11M12 11l-7-5M12 11l7-5M12 11l-5-7M12 11l5-7M12 11L4 9M12 11l8-2"/>
+            <circle cx="12" cy="21" r="1"/>
+          </svg>
+        </div>
+        <div class="bring-content">
+          <div class="bring-name">Handfan</div>
+          <div class="bring-note">to keep you cool &amp; pretty</div>
+        </div>
+      </div>
+
+      <div class="bring-item">
+        <div class="bring-icon">
+          <!-- Camera icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8a2 2 0 012-2h2l2-2h6l2 2h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
+            <circle cx="12" cy="13" r="3.5"/>
+          </svg>
+        </div>
+        <div class="bring-content">
+          <div class="bring-name">Camera</div>
+          <div class="bring-note">to capture every moment</div>
+        </div>
+      </div>
+
+      <div class="bring-item special">
+        <div class="bring-icon">
+          <!-- Heart icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.5-9.5-9C1 9.5 2.5 6 6 6c2 0 3.5 1 6 3 2.5-2 4-3 6-3 3.5 0 5 3.5 3.5 6-2.5 4.5-9.5 9-9.5 9z"/>
+          </svg>
+        </div>
+        <div class="bring-content">
+          <div class="bring-name">Hati untuk saya ♡</div>
+          <div class="bring-note">— most important —</div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="bring-footer">that's all I need, hehe ♡</p>
+  </div>
+
+  <!-- PAGE 5 — MORNING (was Page 4) -->
+  <div class="page page-light page-schedule">
+    <span class="page-number">V / VIII</span>
+    <div class="sparkle" style="top: 8%; left: 12%; animation-delay: 0.7s;"><svg width="8" height="8" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#c9c2b6"/></svg></div>
+    <div class="sparkle" style="bottom: 8%; right: 12%; animation-delay: 1.2s;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#8a8378"/></svg></div>
+    <div class="glow-orb" style="width: 150px; height: 150px; background: radial-gradient(circle, rgba(255,255,255,0.6), transparent 70%); top: -30px; right: -30px;"></div>
+    <div class="schedule-header">
+      <div class="label">Chapter One</div>
+      <h2 class="title">Morning</h2>
+      <div class="ornament-line" style="margin-top: 12px;"><div class="ornament-diamond"></div></div>
+    </div>
+    <div class="schedule-list">
+      <div class="schedule-item">
+        <div class="schedule-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17v2a1 1 0 001 1h2a1 1 0 001-1v-2M15 17v2a1 1 0 001 1h2a1 1 0 001-1v-2M3 12l2-5h14l2 5M3 12v5h18v-5M3 12h18M7 14.5h.01M17 14.5h.01"/></svg></div>
+        <div class="schedule-content">
+          <div class="schedule-time">8:00 — 9:00 AM</div>
+          <div class="schedule-activity">Departure <em>— our journey begins</em></div>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 010 8h-1M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4V8zM6 2v3M10 2v3M14 2v3"/></svg></div>
+        <div class="schedule-content">
+          <div class="schedule-time">9:00 — 10:00 AM</div>
+          <div class="schedule-activity">Coffee at <em>Warung Koppi 70's</em></div>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M3 11a9 9 0 0118 0M3 11v1a3 3 0 003 3h12a3 3 0 003-3v-1M8 15v6M16 15v6M12 15v6"/></svg></div>
+        <div class="schedule-content">
+          <div class="schedule-time">10:00 — 11:30 AM</div>
+          <div class="schedule-activity">Breakfast / Brunch <em>together</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 6 — AFTERNOON -->
+  <div class="page page-light page-schedule">
+    <span class="page-number">VI / VIII</span>
+    <div class="sparkle" style="top: 14%; right: 14%; animation-delay: 0.4s;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#c9c2b6"/></svg></div>
+    <div class="sparkle" style="bottom: 12%; left: 12%; animation-delay: 1.6s;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#8a8378"/></svg></div>
+    <div class="glow-orb" style="width: 170px; height: 170px; background: radial-gradient(circle, rgba(255,255,255,0.5), transparent 70%); bottom: 10%; left: -50px;"></div>
+    <div class="schedule-header">
+      <div class="label">Chapter Two</div>
+      <h2 class="title">Afternoon</h2>
+      <div class="ornament-line" style="margin-top: 12px;"><div class="ornament-diamond"></div></div>
+    </div>
+    <div class="schedule-list">
+      <div class="schedule-item">
+        <div class="schedule-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2 6-6 2 2-6 6-2z"/></svg></div>
+        <div class="schedule-content">
+          <div class="schedule-time">12:00 — 12:45 PM</div>
+          <div class="schedule-activity">Head to <em>IMMERSIFY</em></div>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3zM19 14l.75 2.25L22 17l-2.25.75L19 20l-.75-2.25L16 17l2.25-.75L19 14zM5 14l.75 2.25L8 17l-2.25.75L5 20l-.75-2.25L2 17l2.25-.75L5 14z"/></svg></div>
+        <div class="schedule-content">
+          <div class="schedule-time">1:00 — 3:00 PM</div>
+          <div class="schedule-activity">Relax & <em>create memories</em></div>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V11h16v10M4 11a4 4 0 014-4h8a4 4 0 014 4M9 7V4M12 7V3M15 7V4M4 16h16"/></svg></div>
+        <div class="schedule-content">
+          <div class="schedule-time">3:15 — 3:45 PM</div>
+          <div class="schedule-activity">Go to <em>Bydolce's</em></div>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 012-2h2l2-2h6l2 2h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+        <div class="schedule-content">
+          <div class="schedule-time">4:00 — 5:30 PM</div>
+          <div class="schedule-activity">Moments together <em>& photos</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 7 — EVENING & NIGHT -->
+  <div class="page page-dark page-schedule">
+    <span class="page-number">VII / VIII</span>
+    <div class="sparkle" style="top: 8%; left: 20%; animation-delay: 0.2s;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#fdfcfa"/></svg></div>
+    <div class="sparkle" style="top: 14%; right: 18%; animation-delay: 1.1s;"><svg width="8" height="8" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#fdfcfa"/></svg></div>
+    <div class="sparkle" style="bottom: 18%; left: 10%; animation-delay: 2.2s;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#fdfcfa"/></svg></div>
+    <div class="sparkle" style="bottom: 8%; right: 22%; animation-delay: 0.8s;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#fdfcfa"/></svg></div>
+    <div class="sparkle" style="top: 40%; left: 8%; animation-delay: 1.7s;"><svg width="7" height="7" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#fdfcfa"/></svg></div>
+    <div class="glow-orb" style="width: 200px; height: 200px; background: radial-gradient(circle, rgba(255,255,255,0.4), transparent 70%); top: -40px; left: -40px;"></div>
+    <div class="glow-orb" style="width: 180px; height: 180px; background: radial-gradient(circle, rgba(232,228,220,0.3), transparent 70%); bottom: 30%; right: -40px;"></div>
+    <div class="schedule-header">
+      <div class="label">Chapter Three</div>
+      <h2 class="title">Evening &amp; Night</h2>
+      <div class="ornament-line" style="margin-top: 12px;"><div class="ornament-diamond" style="background: var(--pearl); opacity: 0.7;"></div></div>
+    </div>
+    <div class="schedule-list">
+      <div class="schedule-item">
+        <div class="schedule-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c-3 0-5 2-5 5 0 2 1 3 1 5 0 1-1 2-1 3v2h10v-2c0-1-1-2-1-3 0-2 1-3 1-5 0-3-2-5-5-5zM10 9h.01M14 9h.01M9 13c1 1 2 1 3 1s2 0 3-1"/></svg></div>
+        <div class="schedule-content"><div class="schedule-time">5:45 — 6:00 PM</div><div class="schedule-activity">Ragdoll Catfe</div></div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 010 8h-1M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4V8zM7 4v2M11 4v2M15 4v2"/></svg></div>
+        <div class="schedule-content"><div class="schedule-time">6:10 — 7:30 PM</div><div class="schedule-activity">Coffee &amp; <em>snacks</em></div></div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6M9 14h.01M15 14h.01"/></svg></div>
+        <div class="schedule-content"><div class="schedule-time">7:45 — 8:30 PM</div><div class="schedule-activity"><em>Scarlet Rooftop</em></div></div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5V11zM3 11h18v3H3v-3zM12 11V8M9 8a3 3 0 010-6c2 0 3 3 3 6M15 8a3 3 0 000-6c-2 0-3 3-3 6"/></svg></div>
+        <div class="schedule-content"><div class="schedule-time">9:00 — 9:30 PM</div><div class="schedule-activity"><em>Birthday Dinner</em></div></div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5V11zM3 11h18v3H3v-3zM12 11V8M9 8a3 3 0 010-6c2 0 3 3 3 6M15 8a3 3 0 000-6c-2 0-3 3-3 6"/></svg></div>
+        <div class="schedule-content"><div class="schedule-time">9:30 — 10:00 PM</div><div class="schedule-activity">Gift reveal</div></div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 012-2h2l2-2h6l2 2h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+        <div class="schedule-content"><div class="schedule-time">10:00 — 10:30 PM</div><div class="schedule-activity">Photos <em>under the stars</em></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 8 — CLOSING + 4-PHOTO GALLERY -->
+  <div class="page page-light page-6">
+    <span class="page-number">VIII / VIII</span>
+    <div class="sparkle" style="top: 10%; left: 15%; animation-delay: 0.5s;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#c9c2b6"/></svg></div>
+    <div class="sparkle" style="top: 18%; right: 18%; animation-delay: 1.4s;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#8a8378"/></svg></div>
+    <div class="sparkle" style="bottom: 30%; left: 12%; animation-delay: 2s;"><svg width="8" height="8" viewBox="0 0 24 24" fill="none"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5Z" fill="#c9c2b6"/></svg></div>
+    <div class="glow-orb" style="width: 220px; height: 220px; background: radial-gradient(circle, rgba(255,255,255,0.6), transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%);"></div>
+
+    <div class="closing-mark">♥</div>
+
+    <div class="closing-text">
+      <p>This day is not about the places…</p>
+      <p class="emphasis">It's about us.</p>
+      <p>Thank you for being part of my life.</p>
+    </div>
+
+    <!--
+      ═══════════════════════════════════════════
+      HOW TO ADD YOUR 4 PHOTOS:
+      1. Place 4 photos in the SAME FOLDER as this HTML file
+      2. Name them: photo1.jpg, photo2.jpg, photo3.jpg, photo4.jpg
+         (Or change the filenames below to match yours)
+      ═══════════════════════════════════════════
+    -->
+    <div class="photo-gallery">
+      <div class="photo-cell has-photo" style="background-image: url('photo1.jpg');"></div>
+      <div class="photo-cell has-photo" style="background-image: url('photo2.jpg');"></div>
+      <div class="photo-cell has-photo" style="background-image: url('photo3.jpg');"></div>
+      <div class="photo-cell has-photo" style="background-image: url('photo4.jpg');"></div>
+    </div>
+
+    <div class="signature">
+      <span class="with-love">— With love,</span>
+      <span class="name">Muaz Ramzi</span>
+    </div>
+  </div>
+
+</div>
+
+
+<script>
+  // Generate floating background sparkles for the intro
+  (function makeIntroSparkles() {
+    const intro = document.getElementById('intro');
+    for (let i = 0; i < 25; i++) {
+      const sp = document.createElement('div');
+      sp.className = 'intro-sparkle';
+      sp.style.left = Math.random() * 100 + '%';
+      sp.style.top = Math.random() * 100 + '%';
+      sp.style.animationDelay = Math.random() * 6 + 's';
+      sp.style.animationDuration = (4 + Math.random() * 4) + 's';
+      intro.appendChild(sp);
+    }
+  })();
+
+  const openButton = document.getElementById('openButton');
+  const intro = document.getElementById('intro');
+  const envelopeStage = document.getElementById('envelopeStage');
+  const mainContent = document.getElementById('main-content');
+  const musicPlayer = document.getElementById('music-player');
+  const bgMusic = document.getElementById('bgMusic');
+
+  openButton.addEventListener('click', () => {
+    // 1. Start envelope opening animation
+    envelopeStage.classList.add('opening');
+
+    // 2. Try to start music (user has interacted, so autoplay is allowed)
+    bgMusic.volume = 0.5;
+    const playPromise = bgMusic.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => musicPlayer.classList.add('playing'))
+        .catch((err) => console.log('Music will play when song.mp3 is added.', err));
+    }
+
+    // 3. After animation, fade out intro and reveal main content
+    setTimeout(() => {
+      intro.classList.add('fade-out');
+      mainContent.classList.add('visible');
+      musicPlayer.classList.add('visible');
+    }, 2400);
+
+    // 4. Remove intro from DOM
+    setTimeout(() => { intro.style.display = 'none'; }, 4000);
+  });
+
+  // Music player toggle
+  musicPlayer.addEventListener('click', () => {
+    if (bgMusic.paused) {
+      bgMusic.play().then(() => musicPlayer.classList.add('playing'));
+    } else {
+      bgMusic.pause();
+      musicPlayer.classList.remove('playing');
+    }
+  });
+
+  // Sync visual state with audio events
+  bgMusic.addEventListener('pause', () => musicPlayer.classList.remove('playing'));
+  bgMusic.addEventListener('play',  () => musicPlayer.classList.add('playing'));
+
+  // ─── Theme selection (White / Grey) ───
+  function selectTheme(card, themeName) {
+    // Remove selected state from all cards
+    document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('selected'));
+    // Mark this one as selected
+    card.classList.add('selected');
+    // Show the confirmation message with personalized text
+    const confirm = document.getElementById('themeConfirm');
+    confirm.textContent = `— ${themeName} it is, my love ♡`;
+    confirm.classList.add('shown');
+  }
+
+  // ─── Mobile carousel: track current page for dots + hide swipe hint ───
+  const carousel = document.querySelector('.carousel');
+  const dots = document.querySelectorAll('.page-dot');
+  const swipeHint = document.getElementById('swipeHint');
+  let hintHidden = false;
+
+  function updateDots() {
+    if (!carousel) return;
+    const pageWidth = carousel.clientWidth;
+    if (pageWidth === 0) return;
+    const currentIndex = Math.round(carousel.scrollLeft / pageWidth);
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentIndex);
+    });
+    // Hide swipe hint after she swipes past the first page
+    if (currentIndex > 0 && !hintHidden) {
+      swipeHint.classList.add('hidden');
+      hintHidden = true;
+    }
+  }
+
+  if (carousel) {
+    carousel.addEventListener('scroll', updateDots, { passive: true });
+  }
+
+  // ─── "Will you spend this day with me?" — Yes / No interaction ───
+
+  function sayYes() {
+    const buttons = document.getElementById('answerButtons');
+    const reaction = document.getElementById('yesReaction');
+    const page2 = document.querySelector('.page-2');
+
+    // Hide buttons
+    buttons.classList.add('hidden');
+
+    // Show romantic reaction
+    setTimeout(() => {
+      reaction.classList.add('shown');
+    }, 300);
+
+    // Burst of floating hearts
+    const heartChars = ['♥', '♡', '❤'];
+    for (let i = 0; i < 12; i++) {
+      setTimeout(() => {
+        const heart = document.createElement('span');
+        heart.className = 'floating-heart';
+        heart.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+        heart.style.left = (40 + Math.random() * 20) + '%';
+        heart.style.bottom = '40%';
+        heart.style.fontSize = (16 + Math.random() * 14) + 'px';
+        heart.style.animationDuration = (2 + Math.random() * 1.5) + 's';
+        page2.appendChild(heart);
+        // Clean up after animation
+        setTimeout(() => heart.remove(), 3500);
+      }, i * 100);
+    }
+
+    // Auto-swipe to the next page (theme picker) after a moment
+    setTimeout(() => {
+      const carouselEl = document.querySelector('.carousel');
+      if (carouselEl && window.innerWidth <= 768) {
+        // Mobile: scroll horizontally to page 3
+        carouselEl.scrollTo({
+          left: carouselEl.clientWidth * 2,
+          behavior: 'smooth'
+        });
+      } else {
+        // Desktop: scroll vertically to next page
+        const themePage = document.querySelector('.page-theme');
+        if (themePage) {
+          themePage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }, 3500);
+  }
+
+  // The playful "No" button — runs away when she tries to click it
+  function dodgeNo() {
+    const noBtn = document.getElementById('answerNo');
+    if (!noBtn) return;
+    // Random offset within ±100px horizontally and ±60px vertically
+    const dx = (Math.random() - 0.5) * 200;
+    const dy = (Math.random() - 0.5) * 120;
+    noBtn.style.transform = `translate(${dx}px, ${dy}px) rotate(${(Math.random() - 0.5) * 15}deg)`;
+  }
+</script>
+
+</body>
+</html>
